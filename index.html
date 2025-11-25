@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOID | Premium Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="5" width="40" height="30" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <text x="55" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="currentColor">VOID</text>
+                        <line x1="50" y1="30" x2="115" y2="30" stroke="currentColor" stroke-width="1"/>
+                    </svg>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="shop">Shop</a></li>
+                        <li><a href="#" class="nav-link" data-section="lookbook">Lookbook</a></li>
+                        <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                        <li><a href="#" class="nav-link" data-section="faq">FAQ</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button class="search-toggle" id="searchToggle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="search-bar" id="searchBar">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button class="search-close" id="searchClose">×</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 2V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 20V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.93 4.93L6.34 6.34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17.66 17.66L19.07 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.34 17.66L4.93 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.07 4.93L17.66 6.34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="wishlist-toggle" id="wishlistToggle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.84 4.61C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.61L12 5.67L10.94 4.61C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.61C2.1283 5.6417 1.5487 7.04097 1.5487 8.5C1.5487 9.95903 2.1283 11.3583 3.16 12.39L12 21.23L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.5C22.4518 7.77752 22.3095 7.06211 22.0329 6.39465C21.7563 5.72719 21.351 5.12076 20.84 4.61Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </button>
+                    <button class="cart-toggle" id="cartToggle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.1 15.9 4.5 17 5.4 17H17M17 17C16.4696 17 15.9609 17.2107 15.5858 17.5858C15.2107 17.9609 15 18.4696 15 19C15 19.5304 15.2107 20.0391 15.5858 20.4142C15.9609 20.7893 16.4696 21 17 21C17.5304 21 18.0391 20.7893 18.4142 20.4142C18.7893 20.0391 19 19.5304 19 19C19 18.4696 18.7893 17.9609 18.4142 17.5858C18.0391 17.2107 17.5304 17 17 17ZM9 19C9 19.5304 8.78929 20.0391 8.41421 20.4142C8.03914 20.7893 7.53043 21 7 21C6.46957 21 5.96086 20.7893 5.58579 20.4142C5.21071 20.0391 5 19.5304 5 19C5 18.4696 5.21071 17.9609 5.58579 17.5858C5.96086 17.2107 6.46957 17 7 17C7.53043 17 8.03914 17.2107 8.41421 17.5858C8.78929 17.9609 9 18.4696 9 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <!-- Hero Slider -->
+            <div class="hero-slider">
+                <div class="hero-slides">
+                    <div class="hero-slide active">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Minimalism Reimagined</h1>
+                            <p class="hero-subtitle">Discover VOID's latest collection of elevated essentials</p>
+                            <a href="#" class="btn btn-primary" data-section="shop">Shop Now</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="VOID Fashion Collection">
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Urban Elegance</h1>
+                            <p class="hero-subtitle">Where street style meets sophistication</p>
+                            <a href="#" class="btn btn-primary" data-section="shop">Explore Collection</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1020&q=80" alt="VOID Urban Collection">
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Sustainable Fashion</h1>
+                            <p class="hero-subtitle">Ethically crafted pieces for the conscious consumer</p>
+                            <a href="#" class="btn btn-primary" data-section="shop">Discover More</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="VOID Sustainable Collection">
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-controls">
+                    <button class="hero-prev">❮</button>
+                    <button class="hero-next">❯</button>
+                </div>
+                <div class="hero-indicators">
+                    <span class="hero-indicator active"></span>
+                    <span class="hero-indicator"></span>
+                    <span class="hero-indicator"></span>
+                </div>
+            </div>
+
+            <!-- Featured Categories -->
+            <section class="featured-categories section-padding">
+                <div class="container">
+                    <h2 class="section-title">Shop By Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1014&q=80" alt="Men's Collection">
+                            </div>
+                            <div class="category-content">
+                                <h3>Men's</h3>
+                                <a href="#" class="btn btn-outline" data-section="shop" data-category="men">Shop Now</a>
+                            </div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80" alt="Women's Collection">
+                            </div>
+                            <div class="category-content">
+                                <h3>Women's</h3>
+                                <a href="#" class="btn btn-outline" data-section="shop" data-category="women">Shop Now</a>
+                            </div>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-image">
+                                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Accessories">
+                            </div>
+                            <div class="category-content">
+                                <h3>Accessories</h3>
+                                <a href="#" class="btn btn-outline" data-section="shop" data-category="accessories">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Sellers -->
+            <section class="best-sellers section-padding bg-light">
+                <div class="container">
+                    <h2 class="section-title">Best Sellers</h2>
+                    <div class="products-grid" id="bestSellersGrid">
+                        <!-- Best sellers will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Arrivals -->
+            <section class="new-arrivals section-padding">
+                <div class="container">
+                    <h2 class="section-title">New Arrivals</h2>
+                    <div class="products-grid" id="newArrivalsGrid">
+                        <!-- New arrivals will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="newsletter section-padding bg-dark">
+                <div class="container">
+                    <div class="newsletter-content">
+                        <h2>Stay Updated</h2>
+                        <p>Subscribe to our newsletter for exclusive offers and new collection previews</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Shop Section -->
+        <section id="shop" class="section">
+            <div class="container">
+                <div class="shop-header">
+                    <h1 class="page-title">Shop All</h1>
+                    <div class="shop-controls">
+                        <div class="filters-toggle" id="filtersToggle">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 3H2L10 12.46V19L14 21V12.46L22 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Filters
+                        </div>
+                        <div class="sort-select">
+                            <select id="sortSelect">
+                                <option value="default">Sort By</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shop-content">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar" id="filtersSidebar">
+                        <div class="filters-header">
+                            <h3>Filters</h3>
+                            <button class="filters-close" id="filtersClose">×</button>
+                        </div>
+                        
+                        <!-- Category Filter -->
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" value="men" class="category-filter">
+                                    <span>Men's</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" value="women" class="category-filter">
+                                    <span>Women's</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" value="accessories" class="category-filter">
+                                    <span>Accessories</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Filter -->
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <div class="price-inputs">
+                                <input type="number" id="priceMin" placeholder="Min" min="0">
+                                <span>-</span>
+                                <input type="number" id="priceMax" placeholder="Max" min="0">
+                            </div>
+                            <button class="btn btn-outline btn-small" id="applyPriceFilter">Apply</button>
+                        </div>
+                        
+                        <!-- Size Filter -->
+                        <div class="filter-group">
+                            <h4>Size</h4>
+                            <div class="size-options">
+                                <button class="size-option" data-size="XS">XS</button>
+                                <button class="size-option" data-size="S">S</button>
+                                <button class="size-option" data-size="M">M</button>
+                                <button class="size-option" data-size="L">L</button>
+                                <button class="size-option" data-size="XL">XL</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Color Filter -->
+                        <div class="filter-group">
+                            <h4>Color</h4>
+                            <div class="color-options">
+                                <button class="color-option" data-color="black" style="background-color: #000;"></button>
+                                <button class="color-option" data-color="white" style="background-color: #fff; border: 1px solid #ddd;"></button>
+                                <button class="color-option" data-color="gray" style="background-color: #808080;"></button>
+                                <button class="color-option" data-color="navy" style="background-color: #000080;"></button>
+                                <button class="color-option" data-color="green" style="background-color: #008000;"></button>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+                        <button class="btn btn-outline" id="clearFilters">Clear All</button>
+                    </aside>
+
+                    <!-- Products Grid -->
+                    <div class="products-section">
+                        <div class="products-grid" id="shopProductsGrid">
+                            <!-- Products will be populated by JavaScript -->
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="pagination" id="pagination">
+                            <!-- Pagination will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Details Section -->
+        <section id="product-details" class="section">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a> / 
+                    <a href="#" data-section="shop">Shop</a> / 
+                    <span id="productBreadcrumb">Product</span>
+                </div>
+                
+                <div class="product-details-content" id="productDetailsContent">
+                    <!-- Product details will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishlist Section -->
+        <section id="wishlist" class="section">
+            <div class="container">
+                <h1 class="page-title">Your Wishlist</h1>
+                <div class="wishlist-content" id="wishlistContent">
+                    <!-- Wishlist items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <div class="container">
+                <h1 class="page-title">Your Cart</h1>
+                <div class="cart-content" id="cartContent">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="checkout" class="section">
+            <div class="container">
+                <h1 class="page-title">Checkout</h1>
+                <div class="checkout-content">
+                    <div class="checkout-form">
+                        <h2>Shipping Information</h2>
+                        <form id="checkoutForm">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="cash">Cash on Delivery</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+                        </form>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        <div class="order-items" id="checkoutItems">
+                            <!-- Order items will be populated by JavaScript -->
+                        </div>
+                        <div class="order-totals">
+                            <div class="order-row">
+                                <span>Subtotal</span>
+                                <span id="checkoutSubtotal">$0.00</span>
+                            </div>
+                            <div class="order-row">
+                                <span>Shipping</span>
+                                <span>$5.00</span>
+                            </div>
+                            <div class="order-row order-total">
+                                <span>Total</span>
+                                <span id="checkoutTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lookbook Section -->
+        <section id="lookbook" class="section">
+            <div class="container">
+                <h1 class="page-title">Lookbook</h1>
+                <div class="lookbook-grid">
+                    <div class="lookbook-item">
+                        <div class="lookbook-image">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1020&q=80" alt="Urban Style">
+                        </div>
+                        <div class="lookbook-content">
+                            <h3>Urban Elegance</h3>
+                            <p>Street style meets sophistication in our latest collection</p>
+                            <a href="#" class="btn btn-outline" data-section="shop">Shop the Look</a>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <div class="lookbook-image">
+                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Minimalist Style">
+                        </div>
+                        <div class="lookbook-content">
+                            <h3>Minimalist Aesthetic</h3>
+                            <p>Clean lines and timeless pieces for everyday wear</p>
+                            <a href="#" class="btn btn-outline" data-section="shop">Shop the Look</a>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <div class="lookbook-image">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Evening Style">
+                        </div>
+                        <div class="lookbook-content">
+                            <h3>Evening Sophistication</h3>
+                            <p>Elevated pieces for special occasions</p>
+                            <a href="#" class="btn btn-outline" data-section="shop">Shop the Look</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h1 class="page-title">About VOID</h1>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="VOID Store">
+                    </div>
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>VOID was founded in 2015 with a vision to redefine minimalist fashion. We believe that true style lies in simplicity, quality, and thoughtful design.</p>
+                        <p>Our collections are carefully curated to offer versatile pieces that transcend seasonal trends. Each garment is crafted with attention to detail, using sustainable materials and ethical production methods.</p>
+                        <p>At VOID, we're not just creating clothing – we're cultivating a lifestyle of intentional consumption and timeless elegance.</p>
+                    </div>
+                </div>
+                
+                <div class="values-section">
+                    <h2>Our Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <h3>Sustainability</h3>
+                            <p>We prioritize eco-friendly materials and responsible manufacturing processes to minimize our environmental impact.</p>
+                        </div>
+                        <div class="value-card">
+                            <h3>Quality</h3>
+                            <p>Every piece is crafted with precision and attention to detail, ensuring longevity and enduring style.</p>
+                        </div>
+                        <div class="value-card">
+                            <h3>Ethical Production</h3>
+                            <p>We maintain transparent supply chains and ensure fair working conditions for all our partners.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h1 class="page-title">Contact Us</h1>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Get In Touch</h2>
+                        <div class="contact-item">
+                            <h3>Address</h3>
+                            <p>123 Fashion Avenue<br>New York, NY 10001</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Phone</h3>
+                            <p>(555) 123-4567</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Email</h3>
+                            <p>info@voidfashion.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Store Hours</h3>
+                            <p>Monday - Friday: 10am - 8pm<br>Saturday - Sunday: 11am - 6pm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section">
+            <div class="container">
+                <h1 class="page-title">Frequently Asked Questions</h1>
+                <div class="faq-content">
+                    <div class="faq-item">
+                        <button class="faq-question">What is your return policy? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>We offer a 30-day return policy for all full-priced items. Items must be in original condition with tags attached. Sale items are final sale and cannot be returned.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How long does shipping take? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>Standard shipping takes 5-7 business days. Express shipping is available for 2-3 business days. International shipping times vary by location.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do you offer international shipping? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by destination.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I care for my VOID garments? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>Each product comes with specific care instructions. In general, we recommend washing in cold water, avoiding harsh detergents, and air drying to maintain the quality of your garments.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What payment methods do you accept? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>We accept all major credit cards, PayPal, Apple Pay, and Google Pay. We also offer cash on delivery for select locations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How can I track my order? <span>+</span></button>
+                        <div class="faq-answer">
+                            <p>Once your order ships, you will receive a tracking number via email. You can use this number to track your package on our website or the carrier's website.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="5" y="5" width="40" height="30" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <text x="55" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="currentColor">VOID</text>
+                            <line x1="50" y1="30" x2="115" y2="30" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <p>Redefining minimalist fashion with sustainable, ethically crafted pieces for the modern consumer.</p>
+                    <div class="social-links">
+                        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 2H7C4.23858 2 2 4.23858 2 7V17C2 19.7614 4.23858 22 7 22H17C19.7614 22 22 19.7614 22 17V7C22 4.23858 19.7614 2 17 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 11.37C16.1234 12.2022 15.9813 13.0522 15.5938 13.799C15.2063 14.5458 14.5932 15.1514 13.8416 15.5297C13.0901 15.9079 12.2385 16.0396 11.4078 15.9059C10.5771 15.7723 9.80977 15.3801 9.21485 14.7852C8.61993 14.1902 8.22774 13.4229 8.09408 12.5922C7.96042 11.7615 8.09208 10.9099 8.47034 10.1584C8.8486 9.40685 9.4542 8.79374 10.201 8.40624C10.9478 8.01874 11.7978 7.87659 12.63 8C13.4789 8.12588 14.2649 8.52146 14.8717 9.1283C15.4785 9.73515 15.8741 10.5211 16 11.37Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 6.5H17.51" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3C23.2652 3 23.5196 3.10536 23.7071 3.29289C23.8946 3.48043 24 3.73478 24 4V20C24 20.2652 23.8946 20.5196 23.7071 20.7071C23.5196 20.8946 23.2652 21 23 21H1C0.734784 21 0.48043 20.8946 0.292893 20.7071C0.105357 20.5196 0 20.2652 0 20V4C0 3.73478 0.105357 3.48043 0.292893 3.29289C0.48043 3.10536 0.734784 3 1 3H23ZM22 19V5H2V19H22ZM21 7L12 13L3 7V6L12 12L21 6V7Z" fill="currentColor"/></svg></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#" data-section="shop">All Products</a></li>
+                        <li><a href="#" data-section="shop" data-category="men">Men's Collection</a></li>
+                        <li><a href="#" data-section="shop" data-category="women">Women's Collection</a></li>
+                        <li><a href="#" data-section="shop" data-category="accessories">Accessories</a></li>
+                        <li><a href="#" data-section="lookbook">Lookbook</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#" data-section="contact">Contact Us</a></li>
+                        <li><a href="#" data-section="faq">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#" data-section="about">About VOID</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form class="footer-newsletter" id="footerNewsletter">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 VOID. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="modal-close" id="quickViewClose">×</button>
+            <div class="modal-body" id="quickViewContent">
+                <!-- Quick view content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Chart Modal -->
+    <div class="modal" id="sizeChartModal">
+        <div class="modal-content">
+            <button class="modal-close" id="sizeChartClose">×</button>
+            <div class="modal-body">
+                <h2>Size Guide</h2>
+                <div class="size-chart">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>XS</th>
+                                <th>S</th>
+                                <th>M</th>
+                                <th>L</th>
+                                <th>XL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chest (in)</td>
+                                <td>32-34</td>
+                                <td>34-36</td>
+                                <td>36-38</td>
+                                <td>38-40</td>
+                                <td>40-42</td>
+                            </tr>
+                            <tr>
+                                <td>Waist (in)</td>
+                                <td>24-26</td>
+                                <td>26-28</td>
+                                <td>28-30</td>
+                                <td>30-32</td>
+                                <td>32-34</td>
+                            </tr>
+                            <tr>
+                                <td>Hip (in)</td>
+                                <td>34-36</td>
+                                <td>36-38</td>
+                                <td>38-40</td>
+                                <td>40-42</td>
+                                <td>42-44</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" id="successClose">×</button>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 id="successTitle">Success!</h2>
+                <p id="successMessage">Your action has been completed successfully.</p>
+                <button class="btn btn-primary" id="successButton">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
